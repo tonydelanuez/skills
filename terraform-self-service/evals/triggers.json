@@ -1,0 +1,10 @@
+{
+  "skill": "terraform-self-service",
+  "test_cases": [
+    {"input": "Stop hand-reviewing Terraform PRs", "should_trigger": true},
+    {"input": "How do I set up risk-tiered root modules and auto-apply?", "should_trigger": true},
+    {"input": "Review this Spacelift plan and decide if the agent should auto-approve", "should_trigger": true},
+    {"input": "Write a Dockerfile for a Node app", "should_trigger": false},
+    {"input": "Explain Kubernetes networking", "should_trigger": false}
+  ]
+}

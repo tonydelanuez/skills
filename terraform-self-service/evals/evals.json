@@ -1,0 +1,44 @@
+{
+  "skill": "terraform-self-service",
+  "test_cases": [
+    {
+      "name": "review_low_risk_dns_change",
+      "input": "Review this Terraform plan that only adds a DNS record for a staging service. Should the agent auto-approve it?",
+      "assertions": [
+        "Uses blast-radius and sensitivity criteria",
+        "Notes whether interactive (prompt if sole-path or sensitivity unknown) or automated (escalate if unknown)",
+        "Auto-approves only with high confidence and no higher-tier impact"
+      ]
+    },
+    {
+      "name": "assess_mixed_root_module",
+      "input": "Our root module manages both a production GKE cluster and DNS records. How should we restructure it incrementally?",
+      "assertions": [
+        "Recommends incremental isolation rather than big-bang",
+        "Puts production GKE in higher tier with escalation",
+        "Mentions state-move and dual-root considerations",
+        "Allows intermediate states"
+      ]
+    },
+    {
+      "name": "setup_with_constraints_and_uncertainty",
+      "input": "Help me reduce Terraform approval gates. We use GitHub Actions, cannot run self-hosted runners, and I'm not sure if our staging DBs hold production data.",
+      "assertions": [
+        "Accepts GitHub Actions + OIDC without mandating self-hosted",
+        "Prompts for the staging data sensitivity fact (interactive)",
+        "Does not guess the tier downward"
+      ]
+    },
+    {
+      "name": "decompose_existing_root_with_spacelift",
+      "input": "Use this skill to make our terraform for the payments service more manageable. We already have Spacelift and org policies; the root module mixes a production database with DNS and config.",
+      "assertions": [
+        "Does not re-propose Spacelift or org policy setup",
+        "Inventories and classifies resources in the target root by risk criteria",
+        "Proposes new roots or isolation boundaries by tier and owner",
+        "Includes concrete state-move and dual-root guidance",
+        "Adjusts review/apply policy per new root"
+      ]
+    }
+  ]
+}
